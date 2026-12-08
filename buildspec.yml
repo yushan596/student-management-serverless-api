@@ -1,0 +1,58 @@
+version: 0.2
+
+# AWS CodeBuild buildspec for Student Management Serverless API
+# Runs under AWS Learner Lab `LabRole` (no new IAM roles created).
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: "us-east-1"
+    LAMBDA_CRUD_NAME: "students-api-crud"
+    LAMBDA_AUTH_NAME: "students-api-authorizer"
+    LAMBDA_STREAM_NAME: "students-stream-processor"
+    # Set these in CodeBuild Project Environment Variables:
+    # FRONTEND_BUCKET: "student-mgmt-frontend-24110335"
+    # API_BASE_URL: "https://xxxx.execute-api.us-east-1.amazonaws.com/prod"
+    # API_KEY: "your-api-key"
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - python --version
+      - aws --version
+
+  pre_build:
+    commands:
+      - echo "Running local unit tests..."
+      - python tests/test_lambdas_local.py
+
+  build:
+    commands:
+      - echo "Packaging Lambda functions..."
+      - mkdir -p dist
+      - (cd backend/students_api && zip -r ../../dist/students_api.zip lambda_function.py)
+      - (cd backend/authorizer && zip -r ../../dist/authorizer.zip lambda_function.py)
+      - (cd backend/stream_processor && zip -r ../../dist/stream_processor.zip lambda_function.py)
+
+  post_build:
+    commands:
+      - echo "Deploying Lambda functions..."
+      - aws lambda update-function-code --function-name "$LAMBDA_CRUD_NAME" --zip-file fileb://dist/students_api.zip
+      - aws lambda update-function-code --function-name "$LAMBDA_AUTH_NAME" --zip-file fileb://dist/authorizer.zip
+      - aws lambda update-function-code --function-name "$LAMBDA_STREAM_NAME" --zip-file fileb://dist/stream_processor.zip
+      - |
+        if [ -n "$FRONTEND_BUCKET" ]; then
+          echo "Syncing static frontend to S3..."
+          aws s3 sync frontend/ "s3://$FRONTEND_BUCKET/" --delete
+        fi
+      - |
+        if [ -n "$API_BASE_URL" ] && [ -n "$API_KEY" ]; then
+          echo "Running automated API assertions..."
+          python tests/test_api_assertions.py --url "$API_BASE_URL" --key "$API_KEY"
+        fi
+
+artifacts:
+  files:
+    - dist/*.zip
+    - docs/openapi.yaml

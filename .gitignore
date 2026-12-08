@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Build / Packaging
+dist/
+build/
+*.zip
+
+# Environment & Secrets
+.env
+.env.*
+
+# OS & Office temp files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
+~$*.pptx

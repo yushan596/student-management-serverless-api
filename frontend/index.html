@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management - Serverless AWS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Student Management (Serverless)</h1>
+      <p>API Gateway + Lambda (Python) + DynamoDB + S3</p>
+    </header>
+
+    <section class="card config-card">
+      <h2>1. API Configuration</h2>
+      <div class="grid">
+        <label>
+          API Base URL
+          <input type="url" id="apiBaseUrl" placeholder="https://xxxx.execute-api.us-east-1.amazonaws.com/prod" />
+        </label>
+        <label>
+          x-api-key
+          <input type="password" id="apiKey" placeholder="Enter your API Gateway Key" />
+        </label>
+      </div>
+      <button id="saveConfigBtn" class="btn secondary">Save Config</button>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">2. Add / Update Student</h2>
+      <form id="studentForm" class="grid">
+        <label>Student ID * <input type="text" id="studentId" required placeholder="24110001" /></label>
+        <label>Full Name * <input type="text" id="fullName" required placeholder="Nguyen Van A" /></label>
+        <label>Email * <input type="email" id="email" required placeholder="24110001@student.hcmute.edu.vn" /></label>
+        <label>Major * <input type="text" id="major" required placeholder="CNTT" /></label>
+        <label>
+          Status
+          <select id="status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+            <option value="GRADUATED">GRADUATED</option>
+          </select>
+        </label>
+        <label>GPA <input type="number" id="gpa" step="0.01" min="0" max="4" placeholder="3.50" /></label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Save Student</button>
+          <button type="button" id="resetFormBtn" class="btn secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>3. Student List</h2>
+        <div class="filters">
+          <input type="text" id="filterMajor" placeholder="Filter by Major (e.g. CNTT)" />
+          <select id="filterStatus">
+            <option value="">All Status</option>
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+            <option value="GRADUATED">GRADUATED</option>
+          </select>
+          <button id="loadBtn" class="btn primary">Load / Filter</button>
+        </div>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Major</th>
+            <th>Status</th>
+            <th>GPA</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

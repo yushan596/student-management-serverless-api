@@ -1,0 +1,245 @@
+openapi: 3.0.3
+info:
+  title: Student Management REST API
+  version: 1.0.0
+  description: |
+    Fully serverless CRUD REST API built with API Gateway, AWS Lambda (Python 3.12), and DynamoDB (On-Demand).
+    Designed around zero-scan access patterns using Global Secondary Indexes (GSIs).
+servers:
+  - url: https://{apiId}.execute-api.us-east-1.amazonaws.com/prod
+    description: AWS API Gateway Production Stage
+    variables:
+      apiId:
+        default: YOUR_API_ID
+
+security:
+  - ApiKeyAuth: []
+
+paths:
+  /students:
+    get:
+      summary: List or filter students (Zero-Scan)
+      description: |
+        Queries students using DynamoDB GSIs:
+        - `?major=...` queries `MajorIndex`
+        - `?status=...` queries `StatusIndex`
+        - No filter queries `EntityIndex` (`entityType = "STUDENT"`)
+      parameters:
+        - name: major
+          in: query
+          required: false
+          schema:
+            type: string
+          example: CNTT
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [ACTIVE, INACTIVE, GRADUATED]
+          example: ACTIVE
+      responses:
+        "200":
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Student"
+                  count:
+                    type: integer
+                  queryIndex:
+                    type: string
+        "403":
+          description: Missing or invalid API Key
+        "429":
+          description: Too Many Requests (Usage Plan / Throttling exceeded)
+
+    post:
+      summary: Create a new student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentCreate"
+      responses:
+        "201":
+          description: Student created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+        "400":
+          description: Validation error
+        "409":
+          description: Student ID already exists
+        "403":
+          description: Missing or invalid API Key
+        "429":
+          description: Too Many Requests
+
+  /students/{studentId}:
+    parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: "24110001"
+
+    get:
+      summary: Get a student by ID
+      responses:
+        "200":
+          description: Student found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+        "404":
+          description: Student not found
+
+    put:
+      summary: Update an existing student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentUpdate"
+      responses:
+        "200":
+          description: Student updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+        "400":
+          description: Validation error
+        "404":
+          description: Student not found
+
+    delete:
+      summary: Delete a student by ID
+      responses:
+        "200":
+          description: Student deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  studentId:
+                    type: string
+        "404":
+          description: Student not found
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+
+  schemas:
+    Student:
+      type: object
+      required:
+        - studentId
+        - fullName
+        - email
+        - major
+        - status
+      properties:
+        studentId:
+          type: string
+          example: "24110001"
+        fullName:
+          type: string
+          example: "Nguyen Van A"
+        email:
+          type: string
+          format: email
+          example: "24110001@student.hcmute.edu.vn"
+        major:
+          type: string
+          example: "CNTT"
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, GRADUATED]
+          example: "ACTIVE"
+        gpa:
+          type: number
+          minimum: 0
+          maximum: 4
+          example: 3.5
+        entityType:
+          type: string
+          default: "STUDENT"
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    StudentCreate:
+      type: object
+      required:
+        - studentId
+        - fullName
+        - email
+        - major
+      properties:
+        studentId:
+          type: string
+          minLength: 3
+          maxLength: 20
+        fullName:
+          type: string
+          minLength: 2
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        major:
+          type: string
+          minLength: 2
+          maxLength: 50
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, GRADUATED]
+          default: ACTIVE
+        gpa:
+          type: number
+          minimum: 0
+          maximum: 4
+
+    StudentUpdate:
+      type: object
+      properties:
+        fullName:
+          type: string
+          minLength: 2
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        major:
+          type: string
+          minLength: 2
+          maxLength: 50
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, GRADUATED]
+        gpa:
+          type: number
+          minimum: 0
+          maximum: 4
