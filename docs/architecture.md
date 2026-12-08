@@ -52,13 +52,13 @@ flowchart LR
 
 ### Bước 2: Tạo 3 Lambda Functions (Runtime: Python 3.12, Role: `LabRole`)
 1. `students-api-crud`:
-   - Upload code từ [backend/students_api/lambda_function.py](file:///c:/Users/HP/Documents/DTDM/Do_an_DTDM/backend/students_api/lambda_function.py)
+   - Upload code từ [backend/students_api/lambda_function.py](../backend/students_api/lambda_function.py)
    - Environment variable: `TABLE_NAME = Students`
 2. `students-api-authorizer`:
-   - Upload code từ [backend/authorizer/lambda_function.py](file:///c:/Users/HP/Documents/DTDM/Do_an_DTDM/backend/authorizer/lambda_function.py)
+   - Upload code từ [backend/authorizer/lambda_function.py](../backend/authorizer/lambda_function.py)
    - Environment variable: `VALID_API_KEYS = <key-cua-ban>`
 3. `students-stream-processor`:
-   - Upload code từ [backend/stream_processor/lambda_function.py](file:///c:/Users/HP/Documents/DTDM/Do_an_DTDM/backend/stream_processor/lambda_function.py)
+   - Upload code từ [backend/stream_processor/lambda_function.py](../backend/stream_processor/lambda_function.py)
    - Bật **DynamoDB Streams** (`NEW_AND_OLD_IMAGES`) trên bảng `Students` và thêm Trigger nối sang Lambda này.
 
 ### Bước 3: Tạo API Gateway (REST API) + Usage Plan + Schema Validator
@@ -87,6 +87,6 @@ flowchart LR
    - **Billing Alarm** (chỉ có ở `us-east-1`): `EstimatedCharges > 5 USD` → gửi tới SNS Topic.
 
 ### Bước 6: CI/CD (CodeBuild + CodePipeline dùng `LabRole`)
-1. Dùng file [buildspec.yml](file:///c:/Users/HP/Documents/DTDM/Do_an_DTDM/buildspec.yml) ở thư mục gốc.
+1. Dùng file [buildspec.yml](../buildspec.yml) ở thư mục gốc.
 2. Tạo CodeBuild Project dùng Service Role = `LabRole`, gắn các biến môi trường `LAMBDA_CRUD_NAME`, `LAMBDA_AUTH_NAME`, `LAMBDA_STREAM_NAME`, `FRONTEND_BUCKET`, `API_BASE_URL`, `API_KEY`.
 3. Tạo CodePipeline (dùng `LabRole`): `Source` → `Build & Unit Test` → `Manual Approval` → `Deploy & API Assertions`.
