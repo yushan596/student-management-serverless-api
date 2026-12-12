@@ -89,10 +89,11 @@
               "pm.test('Status code is 400', function () {",
               "  pm.response.to.have.status(400);",
               "});",
-              "pm.test('Returns validation details', function () {",
+              "pm.test('Returns validation error (API Gateway Validator or Lambda)', function () {",
               "  const json = pm.response.json();",
-              "  pm.expect(json.error).to.eql('Validation failed');",
-              "  pm.expect(json.details).to.be.an('array').that.is.not.empty;",
+              "  const hasGatewayMsg = typeof json.message === 'string' && json.message.length > 0;",
+              "  const hasLambdaDetails = json.error === 'Validation failed' && Array.isArray(json.details) && json.details.length > 0;",
+              "  pm.expect(hasGatewayMsg || hasLambdaDetails).to.be.true;",
               "});"
             ]
           }
