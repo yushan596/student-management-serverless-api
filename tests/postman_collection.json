@@ -312,15 +312,15 @@
       }
     },
     {
-      "name": "11. Missing API Key (403 Forbidden)",
+      "name": "11. Missing API Key (401/403 Unauthorized)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('Status code is 403', function () {",
-              "  pm.response.to.have.status(403);",
+              "pm.test('Status code is 401 or 403', function () {",
+              "  pm.expect([401, 403]).to.include(pm.response.code);",
               "});"
             ]
           }

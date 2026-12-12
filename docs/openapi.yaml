@@ -10,7 +10,7 @@ servers:
     description: AWS API Gateway Production Stage
     variables:
       apiId:
-        default: YOUR_API_ID
+        default: 6rd9hl7qzh
 
 security:
   - ApiKeyAuth: []

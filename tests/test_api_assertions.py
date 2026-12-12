@@ -36,9 +36,13 @@ def run_assertions(base_url: str, api_key: str):
     base = base_url.rstrip("/")
     test_id = f"CI{int(time.time())}"
 
-    # 1. Unauthorized without API key -> 403
+    # 1. Unauthorized without API key -> 401 (Token Authorizer) or 403
     code, _ = request("GET", f"{base}/students")
-    assert code == 403, f"Expected 403 without API key, got {code}"
+    assert code in (401, 403), f"Expected 401/403 without API key, got {code}"
+
+    # 1b. Invalid API key -> 403 (Lambda Authorizer explicit Deny)
+    code, _ = request("GET", f"{base}/students", api_key="invalid-api-key")
+    assert code == 403, f"Expected 403 with invalid API key, got {code}"
 
     # 2. Create student -> 201
     code, body = request("POST", f"{base}/students", api_key, {
