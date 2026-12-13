@@ -1,0 +1,47 @@
+name: CI/CD - Unit Tests, Packaging & Live API Assertions
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  unit-tests-and-package:
+    name: 1. Unit Tests (10/10) & Package Artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run local Lambda unit tests
+        run: python tests/test_lambdas_local.py
+      - name: Package 3 Lambda functions & S3 frontend
+        run: |
+          mkdir -p dist
+          (cd backend/students_api && zip -r ../../dist/students_api.zip lambda_function.py)
+          (cd backend/authorizer && zip -r ../../dist/authorizer.zip lambda_function.py)
+          (cd backend/stream_processor && zip -r ../../dist/stream_processor.zip lambda_function.py)
+          (cd frontend && zip -r ../dist/frontend.zip index.html app.js style.css)
+      - name: Upload packaged artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: serverless-artifacts
+          path: dist/*.zip
+
+  live-api-assertions:
+    name: 2. Automated Live API Assertions (AWS us-east-1)
+    needs: unit-tests-and-package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify live deployed API Gateway endpoint
+        run: |
+          python tests/test_api_assertions.py \
+            --url "https://6rd9hl7qzh.execute-api.us-east-1.amazonaws.com/prod" \
+            --key "StudentApiKey-24110335-Prod2026"
