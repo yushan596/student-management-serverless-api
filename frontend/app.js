@@ -5,7 +5,9 @@ const tableBody = document.getElementById("studentTableBody");
 const studentForm = document.getElementById("studentForm");
 let editingId = null;
 
-apiBaseUrlInput.value = localStorage.getItem("apiBaseUrl") || "";
+apiBaseUrlInput.value =
+  localStorage.getItem("apiBaseUrl") ||
+  "https://6rd9hl7qzh.execute-api.us-east-1.amazonaws.com/prod";
 apiKeyInput.value = localStorage.getItem("apiKey") || "";
 
 function showStatus(text, isError = false) {
@@ -110,6 +112,10 @@ function resetForm() {
 
 document.getElementById("resetFormBtn").addEventListener("click", resetForm);
 document.getElementById("loadBtn").addEventListener("click", loadStudents);
+
+if (apiBaseUrlInput.value && apiKeyInput.value) {
+  loadStudents();
+}
 
 studentForm.addEventListener("submit", async (e) => {
   e.preventDefault();
