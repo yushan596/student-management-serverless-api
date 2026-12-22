@@ -1,0 +1,77 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [ "AWS/ApiGateway", "Count", "ApiName", "StudentManagementAPI", { "stat": "Sum", "label": "Request Count" } ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 60,
+        "title": "1. API Gateway Request Count (Sum / 1m)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [ "AWS/ApiGateway", "4XXError", "ApiName", "StudentManagementAPI", { "stat": "Sum", "color": "#ff7f0e", "label": "4XX Errors" } ],
+          [ "AWS/ApiGateway", "5XXError", "ApiName", "StudentManagementAPI", { "stat": "Sum", "color": "#d62728", "label": "5XX Errors" } ],
+          [ "AWS/ApiGateway", "4XXError", "ApiName", "StudentManagementAPI", { "stat": "Average", "color": "#9467bd", "label": "4XX Error Rate" } ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 60,
+        "title": "2. API Gateway Error Count & Rate (4XX / 5XX)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [ "AWS/Lambda", "Duration", "FunctionName", "students-api-crud", { "stat": "p95", "label": "students-api-crud (p95)" } ],
+          [ "AWS/Lambda", "Duration", "FunctionName", "students-api-authorizer", { "stat": "p95", "label": "students-api-authorizer (p95)" } ],
+          [ "AWS/Lambda", "Duration", "FunctionName", "students-stream-processor", { "stat": "p95", "label": "students-stream-processor (p95)" } ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 60,
+        "title": "3. Lambda Duration p95 (ms)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [ "AWS/DynamoDB", "ConsumedWriteCapacityUnits", "TableName", "Students", { "stat": "Sum", "label": "Write Capacity Units (Students)" } ],
+          [ "AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", "Students", { "stat": "Sum", "label": "Read Capacity Units (Students)" } ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 60,
+        "title": "4. DynamoDB Write & Read Throughput (Students)"
+      }
+    }
+  ]
+}
