@@ -1,0 +1,219 @@
+{
+  "endpoint": "https://6rd9hl7qzh.execute-api.us-east-1.amazonaws.com/prod/students",
+  "usagePlanConfig": {
+    "ratePerSecond": 5,
+    "burstLimit": 10,
+    "quotaPerDay": 1000
+  },
+  "generatedAt": "2026-12-22T02:45:44.753382+00:00",
+  "totalRequests": 30,
+  "concurrency": 15,
+  "total429Events": 5,
+  "recovered200AfterRetry": 5,
+  "totalFinal200": 30,
+  "final429Failures": 0,
+  "documented429Responses": [
+    {
+      "requestNumber": 25,
+      "attempt": 1,
+      "timestamp": "2026-12-22T02:45:43.078333+00:00",
+      "status": 429,
+      "retryAfterHeader": null,
+      "requestIdHeader": "a7d9d59d-3d40-40bb-b1ff-cb8da64f6c5e",
+      "backoffSeconds": 0.644,
+      "responseBody": "{\"message\":\"Too Many Requests\"}"
+    },
+    {
+      "requestNumber": 27,
+      "attempt": 1,
+      "timestamp": "2026-12-22T02:45:43.156729+00:00",
+      "status": 429,
+      "retryAfterHeader": null,
+      "requestIdHeader": "179358be-ac98-4fb3-98c8-46772cbc2929",
+      "backoffSeconds": 0.577,
+      "responseBody": "{\"message\":\"Too Many Requests\"}"
+    },
+    {
+      "requestNumber": 26,
+      "attempt": 1,
+      "timestamp": "2026-12-22T02:45:43.174502+00:00",
+      "status": 429,
+      "retryAfterHeader": null,
+      "requestIdHeader": "449230a2-a7c6-474b-854e-33da258e93a6",
+      "backoffSeconds": 0.663,
+      "responseBody": "{\"message\":\"Too Many Requests\"}"
+    },
+    {
+      "requestNumber": 29,
+      "attempt": 1,
+      "timestamp": "2026-12-22T02:45:43.265154+00:00",
+      "status": 429,
+      "retryAfterHeader": null,
+      "requestIdHeader": "1dbf40bc-cbfe-47f3-8f77-24d50db9b854",
+      "backoffSeconds": 0.563,
+      "responseBody": "{\"message\":\"Too Many Requests\"}"
+    },
+    {
+      "requestNumber": 30,
+      "attempt": 1,
+      "timestamp": "2026-12-22T02:45:43.288922+00:00",
+      "status": 429,
+      "retryAfterHeader": null,
+      "requestIdHeader": "55bee0cd-2269-42da-9bc3-8b9e6f1fa24b",
+      "backoffSeconds": 0.611,
+      "responseBody": "{\"message\":\"Too Many Requests\"}"
+    }
+  ],
+  "requestSummary": [
+    {
+      "requestNumber": 1,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 2,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 3,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 4,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 5,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 6,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 7,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 8,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 9,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 10,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 11,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 12,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 13,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 14,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 15,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 16,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 17,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 18,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 19,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 20,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 21,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 22,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 23,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 24,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 25,
+      "finalStatus": 200,
+      "retries": 1
+    },
+    {
+      "requestNumber": 26,
+      "finalStatus": 200,
+      "retries": 1
+    },
+    {
+      "requestNumber": 27,
+      "finalStatus": 200,
+      "retries": 1
+    },
+    {
+      "requestNumber": 28,
+      "finalStatus": 200,
+      "retries": 0
+    },
+    {
+      "requestNumber": 29,
+      "finalStatus": 200,
+      "retries": 1
+    },
+    {
+      "requestNumber": 30,
+      "finalStatus": 200,
+      "retries": 1
+    }
+  ]
+}
