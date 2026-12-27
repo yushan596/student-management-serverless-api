@@ -22,6 +22,7 @@ paths:
       description: |
         Queries students using DynamoDB GSIs:
         - `?major=...` queries `MajorIndex`
+        - `?major=...&status=...` queries `MajorIndex` with a `status` FilterExpression (Zero-Scan)
         - `?status=...` queries `StatusIndex`
         - No filter queries `EntityIndex` (`entityType = "STUDENT"`)
       parameters:

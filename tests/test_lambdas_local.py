@@ -33,6 +33,7 @@ def _ensure_boto3_stubs():
                 return ("eq", self.name, val)
 
         cond_mod.Key = _Key
+        cond_mod.Attr = _Key
         sys.modules["boto3.dynamodb"] = types.ModuleType("boto3.dynamodb")
         sys.modules["boto3.dynamodb.conditions"] = cond_mod
 
@@ -138,6 +139,7 @@ class TestStudentsApi(unittest.TestCase):
             (None, "EntityIndex"),
             ({"major": "CNTT"}, "MajorIndex"),
             ({"status": "active"}, "StatusIndex"),
+            ({"major": "CNTT", "status": "inactive"}, "MajorIndex"),
         ]:
             res = students_api.lambda_handler(
                 {"httpMethod": "GET", "queryStringParameters": params}, self.ctx
@@ -146,6 +148,10 @@ class TestStudentsApi(unittest.TestCase):
             body = json.loads(res["body"])
             self.assertEqual(body["queryIndex"], expected_index)
 
+        # Combined major + status must pass FilterExpression to MajorIndex Query (Zero-Scan)
+        last_call_kwargs = self.mock_table.query.call_args.kwargs
+        self.assertEqual(last_call_kwargs["IndexName"], "MajorIndex")
+        self.assertEqual(last_call_kwargs["FilterExpression"], ("eq", "status", "INACTIVE"))
         self.mock_table.scan.assert_not_called()
 
     def test_get_student_not_found(self):

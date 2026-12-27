@@ -10,7 +10,7 @@ import re
 from datetime import datetime, timezone
 from decimal import Decimal
 import boto3
-from boto3.dynamodb.conditions import Key
+from boto3.dynamodb.conditions import Attr, Key
 from botocore.exceptions import ClientError
 
 TABLE_NAME = os.environ.get("TABLE_NAME", "Students")
@@ -100,10 +100,13 @@ def list_students(query_params: dict, request_id: str):
     status = (query_params or {}).get("status")
 
     if major:
-        res = table.query(
-            IndexName="MajorIndex",
-            KeyConditionExpression=Key("major").eq(major.strip()),
-        )
+        query_kwargs = {
+            "IndexName": "MajorIndex",
+            "KeyConditionExpression": Key("major").eq(major.strip()),
+        }
+        if status:
+            query_kwargs["FilterExpression"] = Attr("status").eq(status.strip().upper())
+        res = table.query(**query_kwargs)
         index_used = "MajorIndex"
     elif status:
         res = table.query(

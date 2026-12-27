@@ -40,7 +40,7 @@ async function loadStudents() {
   const status = document.getElementById("filterStatus").value;
   const params = new URLSearchParams();
   if (major) params.set("major", major);
-  else if (status) params.set("status", status);
+  if (status) params.set("status", status);
 
   const url = `${base}/students${params.toString() ? "?" + params.toString() : ""}`;
   try {
