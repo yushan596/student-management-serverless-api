@@ -1,0 +1,214 @@
+{
+  "generatedAt": "2026-12-27T13:21:35.463167+00:00",
+  "frontendUrl": "http://student-mgmt-frontend-24110335.s3-website-us-east-1.amazonaws.com",
+  "apiBaseUrl": "https://6rd9hl7qzh.execute-api.us-east-1.amazonaws.com/prod",
+  "testStudentId": "E2E1798377681",
+  "summary": {
+    "totalChecks": 18,
+    "passed": 18,
+    "failed": 0,
+    "passRatePercent": 100.0,
+    "avgLatencyMs": 771.06,
+    "zeroScanVerified": true
+  },
+  "checks": [
+    {
+      "id": "FE-01",
+      "category": "Frontend-S3",
+      "name": "GET S3 /",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + content marker",
+      "latencyMs": 705.04,
+      "requestId": "TBPHCFPHBB9H0DW5",
+      "detail": "bytes=3122"
+    },
+    {
+      "id": "FE-02",
+      "category": "Frontend-S3",
+      "name": "GET S3 /app.js",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + content marker",
+      "latencyMs": 544.77,
+      "requestId": "TBPKEXQ3740GKHE6",
+      "detail": "bytes=5219"
+    },
+    {
+      "id": "FE-03",
+      "category": "Frontend-S3",
+      "name": "GET S3 /style.css",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + content marker",
+      "latencyMs": 540.8,
+      "requestId": "8RARFB46CF08AA31",
+      "detail": "bytes=1680"
+    },
+    {
+      "id": "CORS-01",
+      "category": "API-CORS",
+      "name": "OPTIONS /students preflight",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + Access-Control-Allow-Origin",
+      "latencyMs": 740.82,
+      "requestId": "967e6ae0-8c46-4e36-ac1b-1bfb99c8d964",
+      "detail": "ACAO=*"
+    },
+    {
+      "id": "SEC-01",
+      "category": "Security",
+      "name": "GET /students without API key",
+      "passed": true,
+      "statusCode": 401,
+      "expected": "401/403",
+      "latencyMs": 744.67,
+      "requestId": "0137191e-3e5f-4467-af61-64ff1a955b7e",
+      "detail": ""
+    },
+    {
+      "id": "SEC-02",
+      "category": "Security",
+      "name": "GET /students with invalid API key",
+      "passed": true,
+      "statusCode": 403,
+      "expected": "403",
+      "latencyMs": 788.88,
+      "requestId": "a7e9eeda-50f9-46de-9dcc-ed9d29ce1da0",
+      "detail": ""
+    },
+    {
+      "id": "VAL-01",
+      "category": "Validation",
+      "name": "POST /students with invalid GPA (5.5)",
+      "passed": true,
+      "statusCode": 400,
+      "expected": "400",
+      "latencyMs": 767.57,
+      "requestId": "d11495c7-9f5b-42e6-a575-16574e1953c2",
+      "detail": ""
+    },
+    {
+      "id": "CRUD-01",
+      "category": "CRUD",
+      "name": "POST /students (create E2E1798377681)",
+      "passed": true,
+      "statusCode": 201,
+      "expected": "201",
+      "latencyMs": 850.16,
+      "requestId": "d3fbe505-7c45-4d85-968b-29e53c285f0d",
+      "detail": ""
+    },
+    {
+      "id": "CRUD-02",
+      "category": "CRUD",
+      "name": "POST /students duplicate (E2E1798377681)",
+      "passed": true,
+      "statusCode": 409,
+      "expected": "409",
+      "latencyMs": 820.34,
+      "requestId": "8502c7ea-208d-4ed5-bcc8-37000a2943d6",
+      "detail": ""
+    },
+    {
+      "id": "GSI-01",
+      "category": "Zero-Scan-GSI",
+      "name": "GET /students (all)",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + queryIndex=EntityIndex",
+      "latencyMs": 818.43,
+      "requestId": "91d519c4-9fe8-4f3e-9b8f-378475307a50",
+      "detail": "queryIndex=EntityIndex, count=3"
+    },
+    {
+      "id": "GSI-02",
+      "category": "Zero-Scan-GSI",
+      "name": "GET /students?major=CNTT",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + queryIndex=MajorIndex",
+      "latencyMs": 828.2,
+      "requestId": "c4ad6784-6e02-4184-8720-351a907db462",
+      "detail": "queryIndex=MajorIndex, count=3"
+    },
+    {
+      "id": "GSI-03",
+      "category": "Zero-Scan-GSI",
+      "name": "GET /students?status=ACTIVE",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + queryIndex=StatusIndex",
+      "latencyMs": 821.44,
+      "requestId": "bf72323a-31fc-4bd9-918d-80f161271d08",
+      "detail": "queryIndex=StatusIndex, count=3"
+    },
+    {
+      "id": "GSI-04",
+      "category": "Zero-Scan-GSI",
+      "name": "GET /students?major=CNTT&status=ACTIVE",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + queryIndex=MajorIndex",
+      "latencyMs": 806.69,
+      "requestId": "9b459b96-e2c8-4c2d-91a1-8dfe72101cd6",
+      "detail": "queryIndex=MajorIndex, count=3"
+    },
+    {
+      "id": "GSI-05",
+      "category": "Zero-Scan-GSI",
+      "name": "GET /students?major=CNTT&status=INACTIVE (combined filter)",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + MajorIndex + excludes ACTIVE test record",
+      "latencyMs": 800.15,
+      "requestId": "5905988f-31cd-4e46-925c-43d3d845ae00",
+      "detail": "queryIndex=MajorIndex, count=0"
+    },
+    {
+      "id": "CRUD-03",
+      "category": "CRUD",
+      "name": "GET /students/E2E1798377681",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200",
+      "latencyMs": 799.38,
+      "requestId": "55ff6415-31e9-4e50-83ef-78feb3e0cd49",
+      "detail": ""
+    },
+    {
+      "id": "CRUD-04",
+      "category": "CRUD",
+      "name": "PUT /students/E2E1798377681",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200 + status=GRADUATED",
+      "latencyMs": 859.67,
+      "requestId": "f4a6da50-123d-4a33-9110-6a0b4370f62a",
+      "detail": "gpa=3.92"
+    },
+    {
+      "id": "CRUD-05",
+      "category": "CRUD",
+      "name": "DELETE /students/E2E1798377681",
+      "passed": true,
+      "statusCode": 200,
+      "expected": "200",
+      "latencyMs": 821.44,
+      "requestId": "f444081f-b7c1-4157-a6d4-ad01f4f9b938",
+      "detail": ""
+    },
+    {
+      "id": "CRUD-06",
+      "category": "CRUD",
+      "name": "GET /students/E2E1798377681 after delete",
+      "passed": true,
+      "statusCode": 404,
+      "expected": "404",
+      "latencyMs": 820.63,
+      "requestId": "d184e3e7-60b8-4255-8ad7-e0dfaffc06f4",
+      "detail": ""
+    }
+  ]
+}
