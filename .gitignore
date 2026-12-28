@@ -21,3 +21,7 @@ Thumbs.db
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx
+
+# Large local demo recordings (hosted externally on Google Drive)
+video_demo/
+*.mp4
