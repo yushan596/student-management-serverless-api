@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_live_api:
+        description: "Run live API assertions against deployed AWS endpoint (requires active Learner Lab stack)"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   unit-tests-and-package:
@@ -34,6 +40,8 @@ jobs:
   live-api-assertions:
     name: 2. Automated Live API Assertions (AWS us-east-1)
     needs: unit-tests-and-package
+    # AWS resources were cleaned up at end of Week 4 (2026-12-29); run live assertions on-demand via workflow_dispatch
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live_api == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
